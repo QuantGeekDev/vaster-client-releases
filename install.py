@@ -56,7 +56,8 @@ def target():
 
 
 # Only these release coordinates use the independent renter signing key.
-KEY_SIGNED_RELEASES = {"client-v0.2.0": {"x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"}}
+KEY_SIGNED_RELEASES = {tag: {"x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"}
+                       for tag in ("client-v0.2.0", "client-v0.2.1")}
 RENTER_PUBLIC_KEY = b"""-----BEGIN PUBLIC KEY-----
 MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEFe7W0H0HyaX/Cxr25XUUl/KKYXmX
 JKmVAMEfUudnwMstWq9z5KDBf0BXNqA7i8UDqkwdd5hkANo31679lNsVqw==

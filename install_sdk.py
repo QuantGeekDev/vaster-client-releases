@@ -10,7 +10,7 @@ import tempfile
 import urllib.request
 
 
-SDK_KEY_TAG = "sdk-v0.1.0a4"
+SDK_KEY_TAGS = {"sdk-v0.1.0a4", "sdk-v0.1.0a5"}
 SDK_PURPOSE = "vaster-python-renter-sdk-release-v1"
 SDK_PUBLIC_KEY = b"""-----BEGIN PUBLIC KEY-----
 MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvhfL3OwmM6mELyYHDP+aETk5umlk
@@ -57,7 +57,7 @@ def main():
         root = Path(temporary)
         manifest = root / "release.json"
         manifest.write_bytes(fetch("release.json", 65536))
-        if tag == SDK_KEY_TAG:
+        if tag in SDK_KEY_TAGS:
             verify_sdk_manifest(manifest.read_bytes(), fetch("release.sig", 128))
         else:
             bundle = root / "release.sigstore.json"
@@ -67,7 +67,7 @@ def main():
                             "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com", str(manifest)],
                            check=True, timeout=60, capture_output=True)
         metadata = json.loads(manifest.read_bytes())
-        if tag == SDK_KEY_TAG and (metadata.get("purpose") != SDK_PURPOSE or metadata.get("tag") != tag):
+        if tag in SDK_KEY_TAGS and (metadata.get("purpose") != SDK_PURPOSE or metadata.get("tag") != tag):
             raise ValueError("Unexpected SDK release identity")
         expected = "vaster_gpu-" + args.version + "-py3-none-any.whl"
         if metadata.get("schema") != 1 or metadata.get("protocol") != 1 or metadata.get("version") != args.version or metadata.get("wheel") != expected:
